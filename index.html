@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>9 Years With You 💖 | A Step-by-Step Journey</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --rose: #e8547a;
+            --blush: #f9c4d2;
+            --cream: #fff8f0;
+            --deep: #3a1a2e;
+            --gold: #c9933a;
+            --soft: #f7edf3;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background: var(--cream);
+            color: var(--deep);
+            overflow-x: hidden;
+            overflow-y: auto;
+            width: 100%;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        #petal-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .steps-container {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        .step {
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 48px 20px;
+            transition: all 0.3s ease;
+            opacity: 1;
+            visibility: visible;
+            box-sizing: border-box;
+        }
+
+        .step.hidden-step {
+            display: none;
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        #step1 {
+            background: linear-gradient(160deg, #fff0f5 0%, #ffe4ec 50%, #ffd6e7 100%);
+            text-align: center;
+            justify-content: center;
+        }
+
+        .entry-quote {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: clamp(1.2rem, 5vw, 2rem);
+            color: var(--deep);
+            line-height: 1.5;
+            max-width: 90%;
+            margin-bottom: 32px;
+            padding: 0 12px;
+        }
+
+        .entry-year {
+            font-size: clamp(4rem, 20vw, 8rem);
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: var(--rose);
+            line-height: 1;
+            text-shadow: 0 0 60px rgba(232, 84, 122, 0.2);
+        }
+
+        .entry-sub {
+            font-size: clamp(0.8rem, 4vw, 1rem);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--rose);
+            margin-bottom: 40px;
+            word-break: keep-all;
+            padding: 0 10px;
+        }
+
+        .btn-next {
+            display: inline-block;
+            padding: 14px 32px;
+            background: var(--rose);
+            color: white;
+            border: none;
+            border-radius: 60px;
+            font-size: 0.9rem;
+            font-family: 'Lato', sans-serif;
+            letter-spacing: 0.12em;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 8px 30px rgba(232, 84, 122, 0.35);
+            margin-top: 20px;
+            text-align: center;
+            width: fit-content;
+            max-width: 90%;
+        }
+
+        .btn-next:active {
+            transform: scale(0.97);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 6vw, 2.8rem);
+            color: var(--deep);
+            text-align: center;
+            margin-bottom: 12px;
+            padding: 0 16px;
+        }
+
+        .section-sub {
+            font-size: clamp(0.8rem, 3.5vw, 1rem);
+            color: #777;
+            text-align: center;
+            margin-bottom: 40px;
+            letter-spacing: 0.08em;
+            padding: 0 16px;
+        }
+
+        .timeline-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 12px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(58, 26, 46, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s, opacity 0.5s ease;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(24px);
+            width: 100%;
+        }
+
+        .card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .card:active {
+            transform: scale(0.98);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 210px;
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-color: var(--blush);
+        }
+
+        .card-body {
+            padding: 18px 16px 22px;
+        }
+
+        .card-phase {
+            font-size: 0.7rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--rose);
+            margin-bottom: 6px;
+        }
+
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            color: var(--deep);
+        }
+
+        .card-caption {
+            font-size: 0.85rem;
+            color: #666;
+            line-height: 1.5;
+            font-style: italic;
+        }
+
+        .card-funny {
+            margin-top: 12px;
+            font-size: 0.78rem;
+            color: var(--rose);
+            background: #fff0f5;
+            border-radius: 14px;
+            padding: 8px 12px;
+            border-left: 3px solid var(--blush);
+        }
+
+        .meme-box {
+            max-width: 94%;
+            background: white;
+            border-radius: 28px;
+            padding: 28px 20px;
+            text-align: center;
+            box-shadow: 0 6px 30px rgba(201, 147, 58, 0.12);
+            border: 2px dashed var(--gold);
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .meme-emoji {
+            font-size: 3rem;
+            margin-bottom: 12px;
+        }
+
+        .meme-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: var(--gold);
+            margin-bottom: 18px;
+        }
+
+        .meme-list {
+            list-style: none;
+            text-align: left;
+            font-size: 0.85rem;
+            line-height: 2;
+            color: #555;
+            padding-left: 8px;
+        }
+
+        .meme-list li::before {
+            content: "🎯 ";
+        }
+
+        .letter-wrap {
+            max-width: 94%;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border-radius: 32px;
+            padding: 32px 24px;
+            box-shadow: 0 8px 50px rgba(232, 84, 122, 0.12);
+            position: relative;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .letter-wrap::before {
+            content: "❝";
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            color: var(--blush);
+            position: absolute;
+            top: -12px;
+            left: 16px;
+            line-height: 1;
+            opacity: 0.7;
+        }
+
+        .letter-text {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(0.9rem, 4vw, 1.05rem);
+            line-height: 1.7;
+            color: var(--deep);
+            font-style: italic;
+        }
+
+        .letter-sign {
+            margin-top: 32px;
+            font-size: 1.2rem;
+            font-family: 'Playfair Display', serif;
+            color: var(--rose);
+            text-align: right;
+        }
+
+        .counter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 16px;
+            max-width: 1000px;
+            width: 100%;
+            margin: 30px auto 0;
+            padding: 0 12px;
+        }
+
+        .counter-card {
+            background: white;
+            border-radius: 24px;
+            padding: 20px 12px;
+            text-align: center;
+            box-shadow: 0 4px 16px rgba(58, 26, 46, 0.05);
+            transition: transform 0.2s;
+        }
+
+        .counter-card:active {
+            transform: scale(0.97);
+        }
+
+        .counter-icon {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .counter-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--rose);
+            display: block;
+            word-break: keep-all;
+        }
+
+        .counter-label {
+            font-size: 0.7rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            line-height: 1.3;
+        }
+
+        #video-section {
+            background: var(--deep);
+            color: white;
+            text-align: center;
+            width: 100%;
+        }
+
+        .video-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.6rem, 5vw, 2.4rem);
+            color: white;
+            margin-bottom: 12px;
+            padding: 0 20px;
+        }
+
+        .video-sub {
+            color: var(--blush);
+            font-size: 0.9rem;
+            font-style: italic;
+            margin-bottom: 32px;
+            padding: 0 20px;
+        }
+
+        .video-placeholder {
+            width: 94%;
+            max-width: 640px;
+            margin: 0 auto;
+            aspect-ratio: 16 / 9;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(249, 196, 210, 0.3);
+            border-radius: 24px;
+            overflow: hidden;
+        }
+
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .finale-text {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.2rem, 5vw, 2rem);
+            color: var(--deep);
+            line-height: 1.6;
+            max-width: 92%;
+            margin-bottom: 40px;
+            font-style: italic;
+            text-align: center;
+        }
+
+        .finale-hearts {
+            font-size: 2.8rem;
+            animation: heartBeat 1.4s infinite;
+            display: block;
+            margin-bottom: 24px;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(232, 84, 122, 0.5);
+            }
+
+            70% {
+                box-shadow: 0 0 0 20px rgba(232, 84, 122, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(232, 84, 122, 0);
+            }
+        }
+
+        @keyframes heartBeat {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            14% {
+                transform: scale(1.12);
+            }
+
+            28% {
+                transform: scale(1);
+            }
+
+            42% {
+                transform: scale(1.08);
+            }
+
+            56% {
+                transform: scale(1);
+            }
+        }
+
+        #progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: var(--rose);
+            z-index: 9999;
+            width: 0%;
+            transition: width 0.2s ease;
+        }
+
+        .funny-tooltip {
+            position: fixed;
+            background: var(--deep);
+            color: white;
+            font-size: 0.7rem;
+            padding: 6px 14px;
+            border-radius: 30px;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0;
+            transition: opacity 0.2s;
+            white-space: nowrap;
+            max-width: 220px;
+            white-space: normal;
+            text-align: center;
+            font-weight: 400;
+        }
+
+        /* POPUP RESPONSIVE */
+        .popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.94);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 999999;
+            backdrop-filter: blur(6px);
+        }
+
+        .popup.active {
+            display: flex;
+        }
+
+        .popup-content {
+            max-width: 94%;
+            width: auto;
+            max-height: 90vh;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .popup-img-wrap {
+            max-width: 92vw;
+            max-height: 62vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .popup-img-wrap img {
+            max-width: 100%;
+            max-height: 62vh;
+            border-radius: 20px;
+            object-fit: contain;
+            display: block;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        #popupText {
+            color: #fef2f2;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            max-width: 90%;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 8px 16px;
+            border-radius: 40px;
+        }
+
+        .popup-controls {
+            display: flex;
+            gap: 18px;
+            align-items: center;
+        }
+
+        .popup-controls button {
+            padding: 8px 20px;
+            font-size: 1.4rem;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            color: white;
+            border-radius: 60px;
+            transition: background 0.2s;
+            font-weight: bold;
+        }
+
+        .popup-controls button:active {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .slide-counter {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+        }
+
+        .close-btn {
+            position: fixed;
+            top: 16px;
+            right: 20px;
+            font-size: 40px;
+            color: white;
+            cursor: pointer;
+            z-index: 9999999;
+            line-height: 1;
+            opacity: 0.85;
+            background: rgba(0, 0, 0, 0.3);
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            backdrop-filter: blur(4px);
+        }
+
+        .close-btn:active {
+            opacity: 1;
+        }
+
+        @media (max-width: 560px) {
+            .step {
+                padding: 40px 14px;
+            }
+
+            .letter-wrap {
+                padding: 28px 20px;
+            }
+
+            .timeline-grid {
+                gap: 18px;
+            }
+
+            .card-img {
+                height: 180px;
+            }
+
+            .counter-grid {
+                gap: 12px;
+            }
+
+            .counter-num {
+                font-size: 1.4rem;
+            }
+
+            .meme-list li {
+                font-size: 0.78rem;
+            }
+
+            .btn-next {
+                padding: 12px 28px;
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .timeline-grid {
+                gap: 30px;
+            }
+
+            .card:hover {
+                transform: translateY(-6px);
+            }
+
+            .btn-next:hover {
+                transform: translateY(-3px);
+            }
+        }
+
+        img,
+        video {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .finale-tag {
+            font-size: 0.7rem;
+            letter-spacing: 0.12em;
+            text-align: center;
+            padding: 0 12px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="progress"></div>
+    <canvas id="petal-canvas"></canvas>
+    <div class="funny-tooltip" id="tooltip"></div>
+    <div class="steps-container">
+        <!-- STEP 1 ENTRY -->
+        <section id="step1" class="step">
+            <div class="entry-year">9</div>
+            <div class="entry-sub">Years of Magic</div>
+            <p class="entry-quote">"Some stories don't need a reason… they just need the right person and I found mine
+                in you 💖"</p>
+            <button class="btn-next" id="startJourneyBtn">✨ Start Our Story ✨</button>
+        </section>
+
+        <!-- STEP 2 TIMELINE -->
+        <section id="step2" class="step hidden-step" style="min-height:auto; background: var(--soft);">
+            <h2 class="section-title">Your Story, Through My Eyes 👁️</h2>
+            <p class="section-sub">From the very beginning… to right now</p>
+            <div class="timeline-grid" id="cardGrid">
+                <div class="card" data-mem="0">
+                    <div class="card-img" style="background-image: url(Images/photo0.jpeg);"></div>
+                    <div class="card-body">
+                        <div class="card-phase">Chapter 1 · The Beginning ✨💖</div>
+                        <div class="card-title">Where It All Began ✨</div>
+                        <p class="card-caption">"Before I even knew your name… life was quietly getting ready to bring
+                            you into it." 💖</p>
+                        <div class="card-funny">💖 🌸 Some stories don't start loudly… they just begin, and somehow
+                            change everything.</div>
+                    </div>
+                </div>
+                <div class="card" data-mem="1">
+                    <div class="card-img" style="background-image: url(Images/photo6.jpeg);"></div>
+                    <div class="card-body">
+                        <div class="card-phase">Chapter 2 · My Favourite Thing</div>
+                        <div class="card-title">Your Smile 🙈</div>
+                        <p class="card-caption">"That smile? Still exactly the same. Didn't age a day."</p>
+                        <div class="card-funny">😅 That smile… hasn't changed at all. Still my favorite thing in the
+                            world.</div>
+                    </div>
+                </div>
+                <div class="card" data-mem="2">
+                    <div class="card-img" style="background-image: url(Images/s2.jpeg);"></div>
+                    <div class="card-body">
+                        <div class="card-phase">Chapter 3 · Mirror-Selfie 📷🤳</div>
+                        <div class="card-title">Just Us & Mirror</div>
+                        <p class="card-caption">"In between reflections and random clicks… it's always been us, just
+                            being ourselves 💖"</p>
+                        <div class="card-funny">📷 "Somewhere between looking at you and looking at us… I realized this
+                            is exactly where I belong 💖"</div>
+                    </div>
+                </div>
+                <div class="card" data-mem="3">
+                    <div class="card-img" style="background-image: url(Images/queen1.jpeg);"></div>
+                    <div class="card-body">
+                        <div class="card-phase">Chapter 4 · My Queen 👑❤️</div>
+                        <div class="card-title">The One I Choose 💖</div>
+                        <p class="card-caption">"You don't need a crown… the way you love already makes you my queen 👑"
+                        </p>
+                        <div class="card-funny">👑 With you, love isn't something I say… it's something I feel, every
+                            single day 😎.</div>
+                    </div>
+                </div>
+                <div class="card" data-mem="4">
+                    <div class="card-img" style="background-image: url(Images/annoy2.jpeg);"></div>
+                    <div class="card-body">
+                        <div class="card-phase">Chapter 5 · Certified Annoyance 📄</div>
+                        <div class="card-title">Annoying? Yes. Replaceable? Never. 🥰</div>
+                        <p class="card-caption">"She tests my patience like it's her full-time job."</p>
+                        <div class="card-funny">😤 Annoying in the cutest way possible. 💖</div>
+                    </div>
+                </div>
+                <div class="card" data-mem="5">
+                    <div class="card-img" style="background-image: url(Images/food3.jpeg);"></div>
+                    <div class="card-body">
+                        <div class="card-phase">Chapter 6 · My Foodie Girl 😋</div>
+                        <div class="card-title">Pehle Petpooja 😂</div>
+                        <p class="card-caption">"She doesn't just eat… she creates happiness, one bite at a time. 🥰"
+                        </p>
+                        <div class="card-funny">🍕 Calories don't count when I'm with her… emotionally approved.</div>
+                    </div>
+                </div>
+                <div class="card" data-mem="6">
+                    <div class="card-img" style="background-image: url(Images/first3.jpeg);"></div>
+                    <div class="card-body">
+                        <div class="card-phase">Chapter 7 · First Time</div>
+                        <div class="card-title">Our First Everything</div>
+                        <p class="card-caption">"It wasn't perfect… it was honest, and that made it everything."</p>
+                        <div class="card-funny">🥇 It felt like time slowed down… just to let us feel everything. 💖
+                        </div>
+                    </div>
+                </div>
+                <div class="card" data-mem="7">
+                    <div class="card-img" style="background-image: url(Images/us6.jpeg);"></div>
+                    <div class="card-body">
+                        <div class="card-phase">Chapter 8 · My Peace & Home 🏠</div>
+                        <div class="card-title">Us Moments 💖🥰</div>
+                        <p class="card-caption">"In a world full of noise… somehow, we found our quiet 💖"</p>
+                        <div class="card-funny">🏡 Not a moment… a memory we'll keep reliving.</div>
+                    </div>
+                </div>
+                <div class="card" data-mem="8">
+                    <div class="card-img" style="background-image: url(Images/diu2.jpeg);"></div>
+                    <div class="card-body">
+                        <div class="card-phase">Chapter 9 · The Adventures 🦭</div>
+                        <div class="card-title">First Adventures</div>
+                        <p class="card-caption">"In a world full of noise… somehow, we found our quiet 💖"</p>
+                        <div class="card-funny">🌊 Not a moment… a memory we'll keep reliving.</div>
+                    </div>
+                </div>
+            </div>
+            <button class="btn-next" id="nextToCounter" style="margin: 40px auto 30px; display: block;">Next Chapter
+                →</button>
+        </section>
+
+        <!-- STEP 3 COUNTERS -->
+        <section id="step3" class="step hidden-step" style="background: var(--soft); min-height: auto;">
+            <h2 class="section-title">9 Years in Numbers</h2>
+            <p class="section-sub">An extremely scientific analysis</p>
+            <div class="counter-grid">
+                <div class="counter-card"><span class="counter-icon">📅</span><span class="counter-num"
+                        data-target="3287">0</span><span class="counter-label">Days Together</span></div>
+                <div class="counter-card"><span class="counter-icon">📲</span><span
+                        class="counter-num">Lacs+</span><span class="counter-label">Messages Sent</span></div>
+                <div class="counter-card"><span class="counter-icon">🥱</span><span class="counter-num"
+                        data-target="2500">0</span><span class="counter-label">Arguments About Early Sleep</span></div>
+                <div class="counter-card"><span class="counter-icon">😂</span><span class="counter-num"
+                        data-target="999999">0</span><span class="counter-label">Times Laughed Together</span></div>
+                <div class="counter-card"><span class="counter-icon">😒</span><span class="counter-num">Zero</span><span
+                        class="counter-label">Boring Moments</span></div>
+                <div class="counter-card"><span class="counter-icon">💖</span><span class="counter-num"
+                        data-target="1">0</span><span class="counter-label">You. Just You.</span></div>
+            </div>
+            <button class="btn-next" id="nextToFunnyBreak" style="margin: 40px auto 20px; display: block;">Stay for the
+                fun →</button>
+        </section>
+
+        <!-- STEP 4 FUNNY BREAK -->
+        <section id="step4" class="step hidden-step" style="background: #fff9f0; min-height: auto;">
+            <div class="meme-box">
+                <span class="meme-emoji">📋</span>
+                <div class="meme-title">Official 9-Year Survival Report 😂</div>
+                <ul class="meme-list">
+                    <li>Survived your "I'm fine" phase. Multiple times 🤧.</li>
+                    <li>Learned that "5 minutes" means 45 minutes minimum. (Ae aapdu Goodnight kidha pachi ni 20 minutes
+                        ni vato)</li>
+                    <li>Still confidently watching you order your food… and somehow you still end up eating mine anyway
+                        🫡.</li>
+                    <li>Mastered the art of reading your mood from one text. 🙇</li>
+                    <li>Became fluent in sarcasm (required to date you).</li>
+                    <li>Discovered that arguing with you is somehow still fun 😂.</li>
+                    <li>Realized that home is just… wherever you are 💖.</li>
+                </ul>
+            </div>
+            <button class="btn-next" id="nextToLetter" style="margin: 45px auto 20px; display: block;">Read my letter
+                →</button>
+        </section>
+
+        <!-- STEP 5 LETTER 1 -->
+        <section id="step5" class="step hidden-step"
+            style="background: linear-gradient(160deg, #fce4ec 0%, #f8bbd9 100%);">
+            <div class="letter-wrap">
+                <p class="letter-text">Happy Birthday, My love 💖,<br><br>If someone looks at us, they might think we're
+                    a little crazy—with our fights, our mood swings, and the way we argue over the smallest things. And
+                    honestly, they wouldn't be completely wrong. But what they'll never understand is how, in between
+                    all that chaos, there's something so real that it keeps bringing us back to each other every single
+                    time.<br><br>Loving you isn't perfect but it's the most beautiful thing I feel every day. I love how
+                    we still share food like it's just our thing… even when we pretend we won't. Our lunches together
+                    aren't just about food they're about us, those small moments that somehow become the best part of
+                    our life. And the way you still bring juice for me when we meet… it's such a simple gesture, but it
+                    says everything about how much you care. Thank you So much Zeeluda 💖<br><br>You're not just someone
+                    I love… you're someone I feel in everything. In the way my day feels incomplete without you, in the
+                    way even my worst moods get softer when you're around, and in the way my heart keeps choosing you
+                    again and again, without a doubt.<br><br>We still fight, we still get stubborn, but at the end of it
+                    all—it's always you. And I know, no matter what, it will always be you.<br><br>On your birthday, I
+                    don't just wish you happiness… I wish for more of us. More laughs, more memories, more lunches, more
+                    everything together.<br><br>Happy Birthday My Wife 💖🤗😘. I love you more than words can ever
+                    explain.<br><br><strong>Happy Birthday ❤️</strong></p>
+                <div class="letter-sign">— Always yours</div>
+            </div>
+            <button class="btn-next" id="nextToLetter2" style="margin: 35px auto 20px; display: block;">Why I Choose
+                you? →</button>
+        </section>
+
+        <!-- STEP 6 LETTER 2 -->
+        <section id="step6" class="step hidden-step"
+            style="background: linear-gradient(160deg, #fce4ec 0%, #f33b97 100%);">
+            <div class="letter-wrap">
+                <p class="letter-text">First of all, thank you for coming into my life ❤️<br>You didn't just enter it…
+                    you changed it in ways I never expected.<br><br>In these 9 years, you've been my peace in chaos, my
+                    comfort in silence, and my constant when everything else kept changing. The way you care, the way
+                    you stay, and the way you love me so effortlessly… it means more than I can ever properly
+                    explain.<br><br>I chose you because the way you treat me has always felt real—full of care, respect,
+                    and a quiet kind of love that never needed to be loud to be strong. Your personality became my
+                    comfort, and your loyalty became my peace.<br><br>But after 9 years… it's not just about why I chose
+                    you back then.<br><br>It's about every moment that made me keep choosing you—<br><br>From our silly
+                    fights that somehow made us closer,<br>to those random laughs that still hit the same,<br>to the way
+                    you've stood by me in phases where I wasn't even easy to love.<br><br>We've grown, changed, messed
+                    up, fixed things… and still stayed. And somewhere in between all of that, you became my habit, my
+                    safe place, and my favorite part of every day.<br><br>Nine years later, my answer is still the
+                    same—<br>I didn't just choose you once…<br>I choose you, again and again, without a
+                    doubt.<br><br>Thank you so much Zeeluda for everything 💖🥰, I don't have words to describe it but I
+                    can feel everything.<br><br>I am so lucky to have you in my life, Lot's of Love you Babe
+                    😘😘😘🤗<br><br>Happy Birthday, My love 💖,<br><br><strong>I Love You So Much My Girl 💖🥰</strong>
+                </p>
+                <div class="letter-sign">— Always yours</div>
+            </div>
+            <button class="btn-next" id="nextToVideo" style="margin: 35px auto 20px; display: block;">One more surprise
+                →</button>
+        </section>
+
+        <!-- STEP 7 VIDEO -->
+        <section id="step7" class="step hidden-step" style="background: var(--deep);">
+            <h2 class="video-title">One More Thing…</h2>
+            <p class="video-sub">Some things are better said, not typed.</p>
+            <div class="video-placeholder">
+                <iframe src="https://drive.google.com/uc?export=download&id=1yePl54pGGD9ra12oivHvc5MzXrppDE9H"
+                    width="100%" height="100%" allow="autoplay" style="border:0; border-radius: 20px;">
+                </iframe>
+            </div>
+            <button class="btn-next" id="nextToFinale" style="margin: 45px auto 20px; background: #c9933a;">The Finale
+                ✨</button>
+        </section>
+
+        <!-- STEP 8 FINALE -->
+        <section id="step8" class="step hidden-step"
+            style="background: linear-gradient(160deg, #fff0f5 0%, #ffe4ec 100%);">
+            <span class="finale-hearts">❤️</span>
+            <p class="finale-text">"9 years… and somehow, it still feels new.<br><br>Thank you for staying, for
+                understanding me even when I'm not easy, and for choosing us every single day. It means more to me than
+                I can ever explain. 💖<br>I Love You So Much Zeelu 💖</p>
+            <p class="finale-tag" style="color:#888; font-size:0.75rem;">Made with love · 9 years · Still choosing you
+            </p>
+            <button class="btn-next" id="restartCelebration" style="background: var(--gold); margin-top: 30px;">Replay
+                the journey 🎂</button>
+        </section>
+    </div>
+
+    <!-- POPUP -->
+    <div id="memoryPopup" class="popup">
+        <span class="close-btn" id="closePopupBtn">×</span>
+        <div class="popup-content">
+            <div class="popup-img-wrap"><img id="popupImg" src="" alt=""></div>
+            <p id="popupText"></p>
+            <div class="popup-controls"><button id="prevBtn">‹</button><span class="slide-counter"
+                    id="slideCounter"></span><button id="nextBtn">›</button></div>
+        </div>
+    </div>
+
+    <script>
+        // STEP NAVIGATION
+        const steps = document.querySelectorAll('.step');
+        let currentStepIndex = 0;
+        let countersAnimated = false;
+        function showStep(index) {
+            steps.forEach((step, i) => { if (i === index) step.classList.remove('hidden-step'); else step.classList.add('hidden-step'); });
+            currentStepIndex = index;
+            if (index === 0) window.scrollTo({ top: 0, behavior: 'smooth' });
+            else steps[index].scrollIntoView({ behavior: 'smooth', block: 'start' });
+            if (index === 1) setTimeout(() => { document.querySelectorAll('.card').forEach((c, i) => setTimeout(() => c.classList.add('visible'), i * 50)); }, 80);
+            if (index === 2) animateCounters();
+            document.getElementById('progress').style.width = ((index + 1) / steps.length) * 100 + '%';
+        }
+        function animateCounters() {
+            if (countersAnimated) return;
+            countersAnimated = true;
+            document.querySelectorAll('#step3 .counter-num[data-target]').forEach(el => {
+                const target = parseInt(el.dataset.target);
+                if (!target) return;
+                let current = 0;
+                const duration = 1500;
+                const stepTime = 16;
+                const increment = target / (duration / stepTime);
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) { el.textContent = target.toLocaleString(); clearInterval(timer); }
+                    else el.textContent = Math.floor(current).toLocaleString();
+                }, stepTime);
+            });
+        }
+        document.getElementById('startJourneyBtn').onclick = () => showStep(1);
+        document.getElementById('nextToCounter').onclick = () => showStep(2);
+        document.getElementById('nextToFunnyBreak').onclick = () => showStep(3);
+        document.getElementById('nextToLetter').onclick = () => showStep(4);
+        document.getElementById('nextToLetter2').onclick = () => showStep(5);
+        document.getElementById('nextToVideo').onclick = () => showStep(6);
+        document.getElementById('nextToFinale').onclick = () => showStep(7);
+        document.getElementById('restartCelebration').onclick = () => { countersAnimated = false; showStep(0); };
+
+        // MEMORY POPUP DATA (full)
+        const memories = {
+            0: [{ img: "Images/photo0.jpeg", text: "Our ever first Coffee date 😂 Shambhu' Cafe (maybe still I am wrong, it was SHIVA's cafe)." }, { img: "Images/photo1.jpeg", text: "I still remember the exact second you said yes… the universe probably paused, took notes, and said \"this one's different.\"" }, { img: "Images/photo2.jpeg", text: "Vo phone calls… vo 20 rupey ka recharge karke ghanto tak baatein karna… sach me, uss chhoti si balance me bhi kitni badi duniya basa lete the hum 😂." }, { img: "Images/photo3.jpeg", text: "Vo ek pal… tum, ek choti si bacchi 👧, aur itna saaf pyaar… tab samajh aaya ki mujhe aur kuch nahi chahiye. 💖." }, { img: "Images/photo4.jpeg", text: "Hath me he Hath tera 🫶" }],
+            1: [{ img: "Images/smile1.jpeg", text: "That smile… still the same. 😄" }, { img: "Images/smile2.jpeg", text: "Your smile feels like a quiet answer to everything I've ever worried about. 💖" }],
+            2: [{ img: "Images/s1.jpeg", text: "Together 💖" }, { img: "Images/s2.jpeg", text: "Cuties 💖" }, { img: "Images/s3.jpeg", text: "Twinning 💖" }, { img: "Images/s4.jpeg", text: "Kajal gurl 💖" }, { img: "Images/s5.jpeg", text: "Obsessed 💖" }],
+            3: [{ img: "Images/queen1.jpeg", text: "My Princess 💖" }, { img: "Images/queen2.jpeg", text: "All Time favorite 💖" }, { img: "Images/queen3.jpeg", text: "Sadi Girl 😍" }, { img: "Images/queen4.jpeg", text: "Sanskari Chori 💖" }, { img: "Images/queen5.jpeg", text: "Fancy Babe 🥰💖" }, { img: "Images/queen6.jpeg", text: "My Shark 🦦💖" }, { img: "Images/queen7.jpeg", text: "Bollywood Actress 💖" }, { img: "Images/queen8.jpeg", text: "Traditional Baby 🥰💖" }, { img: "Images/queen9.jpeg", text: "Walk With confidence 💖" }, { img: "Images/queen10.jpeg", text: "Mummy ni Pyari 😘💖" }, { img: "Images/queen11.jpeg", text: "Extra Beauty 😂💖" }],
+            4: [{ img: "Images/annoy1.jpeg", text: "Kha Jaunga tuje 😤" }, { img: "Images/annoy2.jpeg", text: "Le Khaja Muje 😫" }, { img: "Images/annoy3.jpeg", text: "Mere bina Selfie? Nahi khichne dungi 😎" }, { img: "Images/annoy4.jpeg", text: "Pehla Order kar, Pachi Phota pad ne 😫 Bhukh lagi che" }],
+            5: [{ img: "Images/food01.jpeg", text: "Tasty Sandwich 😍" }, { img: "Images/food1.jpeg", text: "Yumm 😍" }, { img: "Images/food2.jpeg", text: "Vibes Inn Cafe 😍" }, { img: "Images/food3.jpeg", text: "Delicious 😍" }, { img: "Images/food4.jpeg", text: "Your Bur Gur 😍" }, { img: "Images/food5.jpeg", text: "Burgerr 😋 + Fries" }, { img: "Images/food6.jpeg", text: "I Hate you 🤧" }, { img: "Images/food7.jpeg", text: "Paneer Makhani without Cheese 😋" }, { img: "Images/food8.jpeg", text: "Bottle Ghare lai java dese? 😂" }, { img: "Images/Cheesecake1.jpeg", text: "Have we ordered it? 😂" }],
+            6: [{ img: "Images/first1.jpeg", text: "First Dinner 🍽️" }, { img: "Images/first2.jpeg", text: "First Lunch & Meet outside 💖" }, { img: "Images/first3.jpeg", text: "First Family Date (Sasural Pax) 😂" }, { img: "Images/first4.jpeg", text: "Shared tiffin first time 🥰" }, { img: "Images/first5.jpeg", text: "First Mirror-Selfie 😍" }, { img: "Images/first05.jpeg", text: "First Accident 😫" }, { img: "Images/dhoti1.jpeg", text: "First Pitambar Photo 🥰🫶" }, { img: "Images/first6.jpeg", text: "First Traditional together (Navratri too) 😍😘" }, { img: "Images/first7.jpeg", text: "Ice cream date first time 😍😄" }, { img: "Images/first8.jpeg", text: "Your First Teddies 🧸" }, { img: "Images/first9.jpeg", text: "Mehendi Me Mera Name - First time 😍😘" }],
+            7: [{ img: "Images/us1.jpeg", text: "I Love you 💖" }, { img: "Images/us2.jpeg", text: "Dinner with my fine-dine 🥰" }, { img: "Images/us3.jpeg", text: "Hungrito Moments 😍" }, { img: "Images/us4.jpeg", text: "Movie Vali date 🥰😘" }, { img: "Images/us5.jpeg", text: "Akshika 😄" }, { img: "Images/us6.jpeg", text: "🥰" }, { img: "Images/us7.jpeg", text: "Church bhi ja ke aaye - ab mummy man jayege 😂" }],
+            8: [{ img: "Images/diu1.jpeg", text: "Diu wasn't just a trip… it became a collection of moments we'll keep replaying forever. 🌊💖" }, { img: "Images/diu2.jpeg", text: "Uchki lais ne? Padto nai 😂" }, { img: "Images/diu3.jpeg", text: "One trip, countless moments… all saved somewhere between us. 🙈💖" }, { img: "Images/diu4.jpeg", text: "It was never about the place… it was about us in those moments. 🥰" }, { img: "Images/diu5.jpeg", text: "Some places you visit… and some places become memories. Diu did both. 🌅" }, { img: "Images/diu6.jpeg", text: "Thank you for the Outfit 😂😘" }, { img: "Images/diu7.jpeg", text: "One-piece saru che! Kya thi lidhu 😂🙈" }, { img: "Images/diu8.jpeg", text: "Bhai aese cross me phone rakh ke kyu photo khinch rahe ho? 🤣 Thank you bhaiya 😂" }]
+        };
+        let currentMemIndex = 0, currentMemorySet = [], autoTimer = null;
+        function openPopup(memId) {
+            currentMemIndex = 0;
+            currentMemorySet = memories[memId] || [];
+            if (!currentMemorySet.length) return;
+            updatePopupSlide();
+            document.getElementById('memoryPopup').classList.add('active');
+            if (autoTimer) clearInterval(autoTimer);
+            autoTimer = setInterval(() => { nextSlide(); }, 3200);
+        }
+        function closePopup() { document.getElementById('memoryPopup').classList.remove('active'); if (autoTimer) clearInterval(autoTimer); autoTimer = null; }
+        function updatePopupSlide() { const s = currentMemorySet[currentMemIndex]; document.getElementById('popupImg').src = s.img; document.getElementById('popupText').innerText = s.text; document.getElementById('slideCounter').innerText = (currentMemIndex + 1) + ' / ' + currentMemorySet.length; }
+        function nextSlide() { currentMemIndex = (currentMemIndex + 1) % currentMemorySet.length; updatePopupSlide(); }
+        function prevSlide() { currentMemIndex = (currentMemIndex - 1 + currentMemorySet.length) % currentMemorySet.length; updatePopupSlide(); }
+        document.getElementById('closePopupBtn').onclick = closePopup;
+        document.getElementById('nextBtn').onclick = () => { nextSlide(); if (autoTimer) { clearInterval(autoTimer); autoTimer = setInterval(nextSlide, 3200); } };
+        document.getElementById('prevBtn').onclick = () => { prevSlide(); if (autoTimer) { clearInterval(autoTimer); autoTimer = setInterval(nextSlide, 3200); } };
+        document.getElementById('memoryPopup').addEventListener('click', (e) => { if (e.target === document.getElementById('memoryPopup')) closePopup(); });
+        document.querySelectorAll('.card').forEach(card => { card.addEventListener('click', () => { const memId = card.getAttribute('data-mem'); if (memId !== null) openPopup(parseInt(memId)); }); });
+
+        // PETALS ANIMATION (lightweight)
+        const canvas = document.getElementById('petal-canvas'), ctx = canvas.getContext('2d');
+        let petals = [];
+        function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        window.addEventListener('resize', resizeCanvas); resizeCanvas();
+        function makePetal() { return { x: Math.random() * window.innerWidth, y: -20, size: Math.random() * 10 + 5, speedY: Math.random() * 1 + 0.3, speedX: (Math.random() - 0.5) * 0.6, rotation: Math.random() * 360, rotSpeed: (Math.random() - 0.5) * 2, opacity: Math.random() * 0.4 + 0.2, color: ['#f9c4d2', '#f7a8c4', '#ffc0cb', '#ffd6e7'][Math.floor(Math.random() * 4)] }; }
+        for (let i = 0; i < 28; i++) petals.push(makePetal());
+        function animatePetals() { ctx.clearRect(0, 0, canvas.width, canvas.height); if (Math.random() < 0.05) petals.push(makePetal()); petals.forEach((p, i) => { p.y += p.speedY; p.x += p.speedX; p.rotation += p.rotSpeed; ctx.save(); ctx.globalAlpha = p.opacity; ctx.translate(p.x, p.y); ctx.rotate(p.rotation * Math.PI / 180); ctx.beginPath(); ctx.ellipse(0, 0, p.size, p.size * 0.6, 0, 0, Math.PI * 2); ctx.fillStyle = p.color; ctx.fill(); ctx.restore(); if (p.y > window.innerHeight + 40) petals.splice(i, 1); }); requestAnimationFrame(animatePetals); }
+        animatePetals();
+
+        // FUNNY TOOLTIP
+        const funny = ["Still reading? 🫶", "She's gonna cry 🥺", "9 years of this guy... lucky her 😂", "Don't skip the letter!", "❤️ ❤️ ❤️", "You remembered everything!", "This is so sweet 😭", "Look at you, putting in effort 👏"];
+        const tipDiv = document.getElementById('tooltip');
+        let timeout;
+        document.addEventListener('mousemove', e => { tipDiv.style.left = (e.clientX + 12) + 'px'; tipDiv.style.top = (e.clientY - 8) + 'px'; clearTimeout(timeout); timeout = setTimeout(() => { tipDiv.textContent = funny[Math.floor(Math.random() * funny.length)]; tipDiv.style.opacity = '1'; setTimeout(() => tipDiv.style.opacity = '0', 1900); }, 2800); });
+        showStep(0);
+    </script>
+</body>
+
+</html>
